@@ -66,6 +66,21 @@ export function CelebrationScreen() {
 
   return (
     <div className="flex flex-col items-center gap-6 text-center px-4 py-8 max-w-2xl mx-auto relative">
+      {/* Birthday Song - Instrumental */}
+      <audio
+        ref={audioRef}
+        loop
+        src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_c9cb50c830.mp3"
+      />
+
+      {/* Mute/Unmute Button */}
+      <button
+        onClick={toggleMute}
+        className="fixed top-4 right-4 z-50 p-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:scale-110 transition-transform"
+        aria-label={isMuted ? "Unmute music" : "Mute music"}
+      >
+        {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+      </button>
       {/* Floating Balloons Background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         {[...Array(20)].map((_, i) => (
@@ -177,20 +192,6 @@ export function CelebrationScreen() {
           from Alaa Nemri
         </p>
       </div>
-
-      {/* Mute/Unmute Button */}
-      <button
-        onClick={toggleMute}
-        className="fixed bottom-4 right-4 z-50 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
-        aria-label={isMuted ? "Unmute" : "Mute"}
-      >
-        {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
-      </button>
-
-      {/* Birthday Song Audio */}
-      <audio ref={audioRef} loop>
-        <source src="/birthday-song.mp3" type="audio/mpeg" />
-      </audio>
     </div>
   )
 }
