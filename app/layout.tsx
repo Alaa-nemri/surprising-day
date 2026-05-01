@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Happy Birthday Two!',
-  description: 'A special birthday surprise just for you',
+  title: 'Happy Birthday Hedil!',
+  description: 'A special birthday surprise just for you rou7i',
   generator: 'v0.app',
   icons: {
     icon: [
