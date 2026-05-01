@@ -83,10 +83,14 @@ export function QuestionScreen({ question, onYes }: QuestionScreenProps) {
       </div>
 
       {showMessage && (
-        <p className="absolute bottom-8 text-lg font-semibold text-primary animate-bounce">
+        <p className="absolute bottom-16 text-lg font-semibold text-primary animate-bounce">
           {escapeMessages[escapeCount % escapeMessages.length]}
         </p>
       )}
+
+      <p className="absolute bottom-4 text-sm text-muted-foreground italic">
+        {"ma t7wlich tenzli 3l No 😏"}
+      </p>
     </div>
   )
 }
