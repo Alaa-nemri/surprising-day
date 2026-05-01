@@ -68,19 +68,16 @@ export function GiftsScreen({ giftsOpened, onGiftOpen }: GiftsScreenProps) {
         </button>
 
         {/* Gift 2 - Chocolate Cake with Candles */}
-        <button
-          onClick={() => {
-            if (!giftsOpened[1]) {
-              onGiftOpen(1)
-            }
-          }}
-          disabled={giftsOpened[1]}
+        <div
           className={`relative group transition-all duration-500 ${
             giftsOpened[1] ? "" : "hover:scale-105 cursor-pointer"
           }`}
         >
           {!giftsOpened[1] ? (
-            <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-8 shadow-xl flex flex-col items-center gap-4 min-h-[200px] justify-center">
+            <button
+              onClick={() => onGiftOpen(1)}
+              className="w-full bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-8 shadow-xl flex flex-col items-center gap-4 min-h-[200px] justify-center"
+            >
               <div className="relative">
                 <Gift className="w-20 h-20 text-primary-foreground" />
                 <div className="absolute -top-2 -right-2 w-8 h-8 bg-accent rounded-full flex items-center justify-center animate-bounce">
@@ -89,7 +86,7 @@ export function GiftsScreen({ giftsOpened, onGiftOpen }: GiftsScreenProps) {
               </div>
               <p className="text-primary-foreground font-semibold">Gift #2</p>
               <div className="absolute inset-0 rounded-2xl bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
+            </button>
           ) : (
             <div 
               onClick={handleBlowCandles}
@@ -140,7 +137,7 @@ export function GiftsScreen({ giftsOpened, onGiftOpen }: GiftsScreenProps) {
               </p>
             </div>
           )}
-        </button>
+        </div>
 
         {/* Gift 3 - Special Message */}
         <button

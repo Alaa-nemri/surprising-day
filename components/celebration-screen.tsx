@@ -70,7 +70,7 @@ export function CelebrationScreen() {
       <audio
         ref={audioRef}
         loop
-        src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_c9cb50c830.mp3"
+        src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"
       />
 
       {/* Mute/Unmute Button */}

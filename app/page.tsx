@@ -50,7 +50,7 @@ export default function BirthdayPage() {
     triggerConfetti()
     setTimeout(() => {
       setStage("question2")
-    }, 4000)
+    }, 1000)
   }
 
   const handleQuestion2Yes = () => {
