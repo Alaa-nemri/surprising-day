@@ -1,10 +1,31 @@
 "use client"
 
-import { useEffect } from "react"
-import { Cake, Heart, PartyPopper, Sparkles, Star, Gift } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { Cake, Heart, PartyPopper, Sparkles, Star, Gift, Volume2, VolumeX } from "lucide-react"
 import confetti from "canvas-confetti"
+import { useState } from "react"
 
 export function CelebrationScreen() {
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [isMuted, setIsMuted] = useState(false)
+
+  // Play birthday song on mount
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.5
+      audioRef.current.play().catch(() => {
+        // Autoplay might be blocked, user can unmute manually
+      })
+    }
+  }, [])
+
+  const toggleMute = () => {
+    if (audioRef.current) {
+      audioRef.current.muted = !audioRef.current.muted
+      setIsMuted(!isMuted)
+    }
+  }
+
   // Fireworks effect
   useEffect(() => {
     const duration = 5000
@@ -156,6 +177,20 @@ export function CelebrationScreen() {
           from Alaa Nemri
         </p>
       </div>
+
+      {/* Mute/Unmute Button */}
+      <button
+        onClick={toggleMute}
+        className="fixed bottom-4 right-4 z-50 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+        aria-label={isMuted ? "Unmute" : "Mute"}
+      >
+        {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
+      </button>
+
+      {/* Birthday Song Audio */}
+      <audio ref={audioRef} loop>
+        <source src="/birthday-song.mp3" type="audio/mpeg" />
+      </audio>
     </div>
   )
 }

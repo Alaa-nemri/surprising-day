@@ -42,7 +42,7 @@ export function ScanningScreen({ onComplete }: ScanningScreenProps) {
     } else if (currentScanIndex >= scanResults.length) {
       setTimeout(() => setScanComplete(true), 800)
       setTimeout(() => setShowVerified(true), 1500)
-      setTimeout(() => onComplete(), 3500)
+      setTimeout(() => onComplete(), 4000)
     }
   }, [currentScanIndex, onComplete])
 
