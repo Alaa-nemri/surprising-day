@@ -93,47 +93,49 @@ export function GiftsScreen({ giftsOpened, onGiftOpen }: GiftsScreenProps) {
           ) : (
             <div 
               onClick={handleBlowCandles}
-              className="bg-gradient-to-br from-amber-600 to-amber-800 rounded-2xl p-6 shadow-xl flex flex-col items-center gap-3 min-h-[200px] animate-in zoom-in-50 duration-500 cursor-pointer"
+              className="bg-gradient-to-br from-amber-50 to-orange-100 rounded-2xl p-6 shadow-xl flex flex-col items-center gap-3 min-h-[200px] animate-in zoom-in-50 duration-500 cursor-pointer border-2 border-amber-200"
             >
               {/* Chocolate Cake */}
-              <div className="relative">
+              <div className="relative mt-6">
                 {/* Cake layers */}
-                <div className="w-24 h-16 bg-gradient-to-b from-amber-900 to-amber-950 rounded-lg relative">
+                <div className="w-28 h-20 bg-gradient-to-b from-amber-800 to-amber-950 rounded-lg relative shadow-lg">
                   {/* Chocolate frosting drips */}
-                  <div className="absolute -top-2 left-0 right-0 h-4 bg-amber-800 rounded-t-lg" />
-                  <div className="absolute top-2 left-2 w-3 h-4 bg-amber-700 rounded-b-full" />
-                  <div className="absolute top-2 left-8 w-2 h-5 bg-amber-700 rounded-b-full" />
-                  <div className="absolute top-2 right-4 w-3 h-3 bg-amber-700 rounded-b-full" />
-                  <div className="absolute top-2 right-2 w-2 h-4 bg-amber-700 rounded-b-full" />
+                  <div className="absolute -top-3 left-0 right-0 h-5 bg-gradient-to-b from-amber-700 to-amber-800 rounded-t-lg" />
+                  <div className="absolute top-2 left-2 w-4 h-5 bg-amber-700 rounded-b-full" />
+                  <div className="absolute top-2 left-10 w-3 h-6 bg-amber-700 rounded-b-full" />
+                  <div className="absolute top-2 right-5 w-4 h-4 bg-amber-700 rounded-b-full" />
+                  <div className="absolute top-2 right-1 w-3 h-5 bg-amber-700 rounded-b-full" />
+                  {/* Cake plate */}
+                  <div className="absolute -bottom-2 -left-2 -right-2 h-3 bg-white rounded-full shadow border border-gray-200" />
                 </div>
                 
                 {/* Candles */}
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 flex gap-3">
+                <div className="absolute -top-12 left-1/2 -translate-x-1/2 flex gap-4">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="flex flex-col items-center">
                       {/* Flame - only show if not blown */}
                       {!candlesBlown && (
                         <div 
-                          className="w-2 h-3 bg-gradient-to-t from-amber-500 to-yellow-300 rounded-full animate-pulse" 
+                          className="w-3 h-5 bg-gradient-to-t from-orange-500 via-yellow-400 to-yellow-200 rounded-full animate-pulse shadow-lg shadow-orange-400/50" 
                           style={{ animationDelay: `${i * 0.15}s` }} 
                         />
                       )}
                       {/* Smoke when blown */}
                       {candlesBlown && (
-                        <div className="w-1 h-3 bg-gray-400/50 rounded-full animate-pulse opacity-50" />
+                        <div className="w-2 h-4 bg-gray-400/60 rounded-full animate-pulse" />
                       )}
                       {/* Candle stick */}
-                      <div className="w-1.5 h-5 bg-pink-300 rounded" />
+                      <div className="w-2 h-6 bg-gradient-to-b from-pink-400 to-pink-500 rounded shadow" />
                     </div>
                   ))}
                 </div>
               </div>
               
-              <Cake className="w-8 h-8 text-white mt-2" />
-              <h3 className="text-lg font-bold text-white">
+              <Cake className="w-10 h-10 text-amber-800 mt-4" />
+              <h3 className="text-lg font-bold text-amber-900">
                 {candlesBlown ? "Happy Birthday!" : "Blow the candles!"}
               </h3>
-              <p className="text-white/90 text-center text-xs">
+              <p className="text-amber-800 text-center text-xs">
                 {candlesBlown ? "Your wish will come true!" : "(click on screen)"}
               </p>
             </div>

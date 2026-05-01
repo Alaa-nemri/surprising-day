@@ -41,17 +41,23 @@ export default function BirthdayPage() {
   }, [])
 
   const handleScanComplete = () => {
-    setStage("question1")
+    setTimeout(() => {
+      setStage("question1")
+    }, 4000)
   }
 
   const handleQuestion1Yes = () => {
     triggerConfetti()
-    setStage("question2")
+    setTimeout(() => {
+      setStage("question2")
+    }, 4000)
   }
 
   const handleQuestion2Yes = () => {
     triggerConfetti()
-    setStage("gifts")
+    setTimeout(() => {
+      setStage("gifts")
+    }, 4000)
   }
 
   const handleGiftOpen = (index: number) => {
@@ -70,7 +76,7 @@ export default function BirthdayPage() {
       setTimeout(() => {
         setStage("celebration")
         triggerConfetti()
-      }, 1500)
+      }, 4000)
     }
   }
 
