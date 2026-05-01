@@ -1,19 +1,59 @@
 "use client"
 
+import { useEffect } from "react"
 import { Cake, Heart, PartyPopper, Sparkles, Star, Gift } from "lucide-react"
+import confetti from "canvas-confetti"
 
 export function CelebrationScreen() {
+  // Fireworks effect
+  useEffect(() => {
+    const duration = 5000
+    const animationEnd = Date.now() + duration
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 }
+
+    function randomInRange(min: number, max: number) {
+      return Math.random() * (max - min) + min
+    }
+
+    const interval = setInterval(() => {
+      const timeLeft = animationEnd - Date.now()
+
+      if (timeLeft <= 0) {
+        clearInterval(interval)
+        return
+      }
+
+      const particleCount = 50 * (timeLeft / duration)
+      
+      // Fireworks from different positions
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+        colors: ['#f472b6', '#fbbf24', '#a78bfa', '#34d399', '#60a5fa']
+      })
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+        colors: ['#f472b6', '#fbbf24', '#a78bfa', '#34d399', '#60a5fa']
+      })
+    }, 250)
+
+    return () => clearInterval(interval)
+  }, [])
+
   return (
-    <div className="flex flex-col items-center gap-6 text-center px-4 py-8 max-w-2xl mx-auto">
-      {/* Floating Balloons */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        {[...Array(12)].map((_, i) => (
+    <div className="flex flex-col items-center gap-6 text-center px-4 py-8 max-w-2xl mx-auto relative">
+      {/* Floating Balloons Background */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        {[...Array(20)].map((_, i) => (
           <Balloon key={i} index={i} />
         ))}
       </div>
 
       {/* Birthday Decorations Banner */}
-      <div className="flex items-center justify-center gap-2 flex-wrap">
+      <div className="flex items-center justify-center gap-2 flex-wrap relative z-10">
         <PartyPopper className="w-8 h-8 md:w-10 md:h-10 text-amber-500 animate-bounce" />
         <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-pink-500 animate-spin" style={{ animationDuration: '3s' }} />
         <Gift className="w-8 h-8 md:w-10 md:h-10 text-purple-500 animate-bounce" style={{ animationDelay: '0.2s' }} />
@@ -22,7 +62,7 @@ export function CelebrationScreen() {
       </div>
 
       {/* Cake */}
-      <div className="relative">
+      <div className="relative z-10">
         <div className="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-b from-pink-200 to-pink-300 rounded-t-full rounded-b-3xl flex items-end justify-center pb-4 shadow-lg">
           <Cake className="w-16 h-16 md:w-20 md:h-20 text-pink-600" />
         </div>
@@ -40,7 +80,7 @@ export function CelebrationScreen() {
       </div>
 
       {/* Main Title */}
-      <div className="space-y-2">
+      <div className="space-y-2 relative z-10">
         <h1 className="text-3xl md:text-5xl font-bold text-foreground animate-pulse text-balance">
           Happy Birthday to you Hedil
         </h1>
@@ -50,7 +90,7 @@ export function CelebrationScreen() {
       </div>
 
       {/* Floating Hearts and Stars */}
-      <div className="flex gap-3 items-center justify-center flex-wrap">
+      <div className="flex gap-3 items-center justify-center flex-wrap relative z-10">
         <FloatingIcon>
           <Heart className="w-6 h-6 md:w-8 md:h-8 text-pink-500 fill-pink-500" />
         </FloatingIcon>
@@ -69,7 +109,7 @@ export function CelebrationScreen() {
       </div>
 
       {/* Personal Message */}
-      <div className="mt-4 p-6 md:p-8 bg-card rounded-3xl shadow-xl border-2 border-primary/20 relative overflow-hidden">
+      <div className="mt-4 p-6 md:p-8 bg-card rounded-3xl shadow-xl border-2 border-primary/20 relative overflow-hidden z-10">
         <div className="absolute top-2 left-2">
           <Heart className="w-4 h-4 text-pink-300 fill-pink-300" />
         </div>
@@ -102,12 +142,19 @@ export function CelebrationScreen() {
       </div>
 
       {/* More decorations at bottom */}
-      <div className="flex items-center justify-center gap-3 mt-4">
+      <div className="flex items-center justify-center gap-3 mt-4 relative z-10">
         <PartyPopper className="w-6 h-6 text-purple-500 animate-bounce" />
         <Gift className="w-6 h-6 text-pink-500 animate-bounce" style={{ animationDelay: '0.1s' }} />
         <Cake className="w-6 h-6 text-amber-500 animate-bounce" style={{ animationDelay: '0.2s' }} />
         <Gift className="w-6 h-6 text-purple-500 animate-bounce" style={{ animationDelay: '0.3s' }} />
         <PartyPopper className="w-6 h-6 text-pink-500 animate-bounce" style={{ animationDelay: '0.4s' }} />
+      </div>
+
+      {/* Signature */}
+      <div className="mt-8 relative z-10">
+        <p className="text-lg md:text-xl font-semibold text-primary italic">
+          from Alaa Nemri
+        </p>
       </div>
     </div>
   )
@@ -138,23 +185,25 @@ function Balloon({ index }: { index: number }) {
     "bg-red-400",
     "bg-blue-400",
     "bg-green-400",
+    "bg-rose-400",
+    "bg-indigo-400",
   ]
   
   const color = colors[index % colors.length]
-  const left = `${(index * 8.5) % 100}%`
-  const animationDelay = `${index * 0.5}s`
-  const size = index % 2 === 0 ? "w-8 h-10 md:w-10 md:h-12" : "w-6 h-8 md:w-8 md:h-10"
+  const left = `${(index * 5.2) % 100}%`
+  const animationDelay = `${index * 0.3}s`
+  const size = index % 3 === 0 ? "w-10 h-12 md:w-12 md:h-14" : index % 3 === 1 ? "w-8 h-10 md:w-10 md:h-12" : "w-6 h-8 md:w-8 md:h-10"
   
   return (
     <div
-      className={`absolute bottom-0 ${size} ${color} rounded-full opacity-80 animate-float`}
+      className={`absolute bottom-0 ${size} ${color} rounded-full opacity-70 animate-float`}
       style={{
         left,
         animationDelay,
-        animationDuration: `${4 + (index % 3)}s`,
+        animationDuration: `${5 + (index % 4)}s`,
       }}
     >
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-8 bg-gray-400" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-10 bg-gray-400" />
     </div>
   )
 }
